@@ -1,0 +1,123 @@
+.home-container {
+  background-color: #0d0d0d;
+  color: #fff;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+}
+
+/* HEADER */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 3rem;
+  background: rgba(0, 0, 0, 0.7);
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 10;
+}
+
+.logo {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.search-container {
+  display: flex;
+  align-items: center;
+  background: #1a1a1a;
+  border-radius: 25px;
+  padding: 0.4rem 0.8rem;
+}
+
+.search-icon {
+  width: 18px;
+  margin-right: 0.5rem;
+  opacity: 0.6;
+}
+
+.search-container input {
+  background: transparent;
+  border: none;
+  color: #fff;
+  outline: none;
+}
+
+/* HERO */
+.hero {
+  height: 75vh;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  margin-top: 70px;
+}
+
+.hero-overlay {
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.1));
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+}
+
+.hero-content {
+  padding: 3rem;
+  max-width: 600px;
+}
+
+.hero-content h2 {
+  font-size: 3rem;
+  font-weight: 800;
+  margin-bottom: 1rem;
+}
+
+.hero-content p {
+  font-size: 1.1rem;
+  opacity: 0.9;
+  margin-bottom: 1.5rem;
+}
+
+.play-btn {
+  background: #fff;
+  color: #000;
+  border: none;
+  padding: 0.8rem 1.5rem;
+  border-radius: 5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.play-btn:hover {
+  background: #e6e6e6;
+}
+
+/* SECCIÓN SHOWS */
+.shows-section {
+  padding: 2rem 3rem;
+}
+
+.section-title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.shows-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 1rem;
+}
+
+.loading-message, .error-message {
+  text-align: center;
+  margin: 2rem 0;
+  color: #ccc;
+}
+
+/* PAGINACIÓN */
+.pagination {
+  display: flex;
+  justify-content: center;
+  margin: 2rem 0;
+}

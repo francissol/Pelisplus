@@ -1,0 +1,580 @@
+:root {
+  --padding-side: 50px;
+  --color-primary: #e0af00;
+  --color-accent: #fbc502;
+  --color-background: #000000;
+  --color-surface: #111;
+  --color-text: #f5f5f5;
+  --color-muted: #aaaaaa;
+  --color-card: #222;
+  --shadow-soft: 0 4px 12px rgba(0, 0, 0, 0.4);
+  --radius: 6px;
+  --transition: 0.3s ease;
+  font-family: "Inter", sans-serif;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-background);
+  color: var(--color-text);
+  /* Corregido: La variable se llama --font-family en :root, pero se usa 'Inter' explícitamente */
+  font-family: "Inter", sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+body::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+body::-webkit-scrollbar-thumb {
+  background-color: var(--color-muted);
+  border-radius: 10px;
+}
+
+/* ===============================
+   HEADER / NAVBAR
+=============================== */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem var(--padding-side);
+  position: sticky;
+  top: 0;
+  gap: 2rem; /* Espacio entre botones */
+  z-index: 1000;
+  background-color: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(6px);
+}
+
+.header h1 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--color-text);
+  margin: 0;
+}
+.header button {
+  background: none; 
+  border: none;
+  color: #fff;
+  font-weight: 700; 
+  font-size: 1rem;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.header button:hover {
+  color: #3399ff; 
+}
+
+.search-container {
+  display: flex;
+  align-items: center;
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius);
+  padding: 0.4rem 0.8rem;
+}
+
+.search-container input {
+  background: none;
+  border: none;
+  outline: none;
+  color: var(--color-text);
+  padding-left: 0.5rem;
+  width: 180px;
+}
+
+/* ===============================
+   HERO PRINCIPAL
+=============================== */
+.hero-section {
+  position: relative;
+  height: 80vh;
+  background-position: center center;
+  background-size: cover;
+  display: flex;
+  align-items: flex-end;
+  padding: 0 var(--padding-side) 5rem;
+  color: #fff;
+  filter: brightness(0.7);
+  transition: filter var(--transition);
+}
+
+.hero-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+      to right,
+      rgba(0, 0, 0, 1) 5%,
+      rgba(0, 0, 0, 0.5) 20%,
+      transparent 50%
+    ),
+    linear-gradient(to bottom, transparent 40%, rgba(0, 0, 0, 0.8) 100%);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 5;
+  max-width: 45%;
+}
+
+.hero-content h2 {
+  font-size: 3.5rem;
+  font-weight: 800;
+  margin: 0 0 10px 0;
+}
+
+.hero-content p {
+  font-size: 1.1rem;
+  font-weight: 500;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.hero-actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 25px;
+}
+
+.hero-actions button {
+  padding: 0.8rem 1.5rem;
+  font-size: 1rem;
+  cursor: pointer;
+  border: none;
+  border-radius: 40px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+  transition: var(--transition);
+  font-weight: 600;
+}
+
+.btn-play {
+  background-color: #fff;
+  color: #000;
+}
+
+.btn-play:hover {
+  background-color: var(--color-primary);
+  color: #fff;
+  transform: scale(1.05);
+}
+
+.btn-description {
+  background-color: rgba(60, 60, 60, 0.7);
+  color: #fff;
+}
+
+.btn-description:hover {
+  background-color: rgba(90, 90, 90, 0.8);
+  transform: scale(1.05);
+}
+
+/* ===============================
+   SECCIONES / SHOWS
+=============================== */
+.section-title {
+  padding: 0 var(--padding-side);
+  margin: 4rem 0 1.5rem 0;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.shows-container {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  padding: 1rem var(--padding-side);
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+
+.shows-container::-webkit-scrollbar {
+  display: none;
+}
+
+.show-card {
+  flex-shrink: 0;
+  width: 200px;
+  height: 300px;
+  position: relative;
+  overflow: visible;
+  cursor: pointer;
+  border-radius: var(--radius);
+  transition: transform var(--transition);
+  background-color: transparent;
+}
+
+.show-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+
+.show-card:hover {
+  transform: scale(1.03);
+  z-index: 20;
+}
+
+/* ===============================
+   RESPONSIVE (General)
+=============================== */
+@media (max-width: 768px) {
+  :root {
+    --padding-side: 20px;
+  }
+  .hero-section {
+    height: 50vh;
+    padding: 0 var(--padding-side) 3rem;
+  }
+  .hero-content h2 {
+    font-size: 2rem;
+  }
+  .shows-container {
+    gap: 10px;
+    padding: 1rem 20px;
+  }
+  .show-card {
+    width: 150px;
+    height: 220px;
+  }
+
+    /* REGLAS PARA SHOW DETAIL EN MÓVIL CONSOLIDADAS Y CORREGIDAS */
+  .app-detail-overlay {
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 2rem;
+  }
+
+  .app-detail-info {
+    max-width: 100%;
+  }
+
+  .app-detail-info h2 {
+    font-size: 2rem;
+  }
+
+  .detail-main-flex {
+    flex-direction: column; /* Apilar sinopsis y temporadas en móvil */
+    align-items: flex-start; /* Alinea el texto/contenido a la izquierda */
+    gap: 3rem;
+  }
+
+  .detail-synopsis,
+  .detail-seasons {
+    width: 100%; /* Ocupan todo el ancho en móvil */
+    text-align: left; /* Asegura que el texto no esté centrado */
+  }
+
+    .app-tabs {
+      margin: 1rem 20px;
+      gap: 1rem;
+    }
+
+    .app-tab-content {
+      padding: 1rem 20px;
+    }
+}
+/* ===============================
+   SHOW DETAIL CONTAINER
+=============================== */
+.app-show-detail-container {
+  color: var(--color-text);
+  background-color: var(--color-background);
+  min-height: 100vh;
+  font-family: "Inter", sans-serif;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* --- HERO PRINCIPAL --- */
+.app-detail-hero {
+  position: relative;
+  height: 70vh;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: flex-end;
+}
+
+.section-title {
+  text-align: left;
+}
+
+.app-detail-overlay {
+  width: 100%;
+
+  background: linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.9) 0%,
+      rgba(0, 0, 0, 0.7) 30%,
+      rgba(0, 0, 0, 0.3) 60%,
+      transparent 100%
+    ),
+    linear-gradient(to right, rgba(0, 0, 0, 0.9) 30%, transparent 100%);
+  padding: 4rem var(--padding-side);
+  display: flex;
+  align-items: flex-end;
+}
+
+/* Contenedor de info dentro del overlay */
+.app-detail-info {
+  max-width: 45%;
+}
+
+.app-detail-info h2 {
+  font-size: 3rem;
+  font-weight: 800;
+  margin: 0 0 0.5rem 0;
+}
+
+.app-detail-info .rating {
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+  color: var(--color-accent);
+}
+
+.app-detail-buttons {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1.8rem;
+}
+
+.app-btn-primary {
+  background: linear-gradient(90deg, #0066ff, #3399ff);
+  color: #fff;
+  padding: 0.7rem 1.6rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: var(--transition);
+}
+
+.app-btn-primary:hover {
+  transform: scale(1.05);
+}
+
+.app-btn-secondary {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--color-text);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 0.7rem 1.6rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: var(--transition);
+}
+
+.app-btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+.detail-main-flex {
+  display: flex;
+  flex-direction: row;
+  gap: 2rem;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: nowrap; /* nunca se apilen */
+  padding: 2rem var(--padding-side);
+}
+
+.left-column,
+.right-column {
+  width: 48%;
+}
+
+.detail-synopsis,
+.detail-seasons {
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.2);
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+
+/* --- BOTÓN VOLVER --- */
+.back-button {
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  padding: 0.8rem 1.4rem;
+  border-radius: 40px;
+  color: var(--color-text);
+  cursor: pointer;
+  font-weight: 600;
+  transition: var(--transition);
+  margin: 1rem var(--padding-side);
+}
+
+.back-button:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* --- TAB CONTENT --- */
+.app-tab-content {
+  padding: 2rem var(--padding-side);
+}
+
+.app-tab-section h3 {
+  font-size: 1.4rem;
+  color: var(--color-primary);
+  margin-bottom: 1rem;
+}
+
+.app-synopsis {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #ddd;
+  max-width: 900px;
+}
+
+/* --- EPISODES LIST --- */
+.app-episodes-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.app-episodes-list li {
+  padding: 0.7rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 0.95rem;
+}
+
+.app-episode-date {
+  color: var(--color-muted);
+}
+
+/* --- BOTÓN VOLVER FLOTANTE (Nuevo Bloque) --- */
+.app-back-floating {
+  position: fixed;
+  bottom: 30px;
+  left: 30px;
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  padding: 0.8rem 1.4rem;
+  border-radius: 40px;
+  color: var(--color-text);
+  cursor: pointer;
+  font-weight: 600;
+  transition: var(--transition);
+}
+
+.app-back-floating:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 2rem 0;
+  flex-wrap: wrap;
+}
+
+/* Botones de paginación */
+.pagination button {
+  background-color: var(--color-surface); /* Gris oscuro */
+  color: var(--color-text);               /* Blanco */
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-weight: 600;
+  transition: var(--transition);
+  box-shadow: var(--shadow-soft);
+}
+
+/* Hover */
+.pagination button:hover {
+  background-color: var(--color-primary); /* Dorado */
+  color: #000;
+  transform: scale(1.05);
+}
+
+/* Botón activo */
+.pagination button.active {
+  background-color: var(--color-primary);
+  color: #000;
+  pointer-events: none; /* No se puede clicar */
+}
+/* Imagen de fondo tipo hero */
+.detail-header-section {
+  position: relative;
+  height: 70vh;
+  background-size: cover;        
+  background-position: center;  
+  background-repeat: no-repeat;  
+  display: flex;
+  align-items: flex-end;
+  filter: brightness(0.7);       
+}
+
+
+/* Overlay oscuro tipo HBO */
+.detail-header-overlay {
+  width: 100%;
+  padding: 4rem var(--padding-side);
+  background: linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.9) 0%,
+      rgba(0, 0, 0, 0.7) 30%,
+      rgba(0, 0, 0, 0.3) 60%,
+      transparent 100%
+    ),
+    linear-gradient(to right, rgba(0, 0, 0, 0.9) 30%, transparent 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  box-shadow: var(--shadow-soft); /* Shadow sutil */
+}
+
+.detail-header-overlay h2,
+.detail-header-overlay p {
+  margin: 0.2rem 0;
+  color: #fff;
+}
+/* ===============================
+   TITULOS AMARILLOS
+=============================== */
+.detail-header-overlay h2,
+.detail-header-overlay h3,
+.detail-header-overlay h4,
+.detail-section h3,
+.detail-section h4 {
+  color: var(--color-primary);
+  text-shadow: 0 4px 12px rgba(0,0,0,0.7); /* Sombra que sale desde arriba */
+}
+
+/* ===============================
+   OVERLAY OSCURO TIPO HERO
+=============================== */
+.detail-header-overlay {
+  width: 100%;
+  padding: 4rem var(--padding-side);
+  background: linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.95) 0%,
+      rgba(0, 0, 0, 0.7) 30%,
+      rgba(0, 0, 0, 0.3) 60%,
+      transparent 100%
+    ),
+    linear-gradient(to right, rgba(0, 0, 0, 0.95) 0%, transparent 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  box-shadow: 0 -20px 60px rgba(0,0,0,0.8); /* sombra que viene desde arriba */
+}
+
+/* ===============================
+   FONDO IMAGEN PRINCIPAL
+=============================== */

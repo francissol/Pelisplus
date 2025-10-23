@@ -1,0 +1,199 @@
+.show-detail-container {
+  color: var(--color-text);
+  background-color: var(--color-background);
+  min-height: 100vh;
+  font-family: "Inter", sans-serif;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* --- HERO PRINCIPAL --- */
+.detail-hero {
+  position: relative;
+  height: 70vh;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: flex-end;
+}
+
+.detail-overlay {
+  width: 100%;
+  background: linear-gradient(to right, rgba(0, 0, 0, 0.9) 40%, transparent 90%);
+  padding: 4rem var(--padding-side);
+  display: flex;
+  align-items: flex-end;
+}
+
+.detail-info {
+  max-width: 45%;
+}
+
+.detail-info h2 {
+  font-size: 3rem;
+  font-weight: 800;
+  margin: 0 0 0.5rem 0;
+}
+
+.detail-info .rating {
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+  color: var(--color-accent);
+}
+
+.detail-info .meta {
+  font-size: 0.95rem;
+  color: var(--color-muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.detail-buttons {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1.8rem;
+}
+
+.btn-primary {
+  background: linear-gradient(90deg, #0066ff, #3399ff);
+  color: #fff;
+  padding: 0.7rem 1.6rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: var(--transition);
+}
+
+.btn-primary:hover {
+  transform: scale(1.05);
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--color-text);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 0.7rem 1.6rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: var(--transition);
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* --- TABS --- */
+.tabs {
+  display: flex;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  margin: 2rem var(--padding-side) 0;
+  gap: 2rem;
+}
+
+.tab {
+  background: none;
+  border: none;
+  color: var(--color-muted);
+  font-size: 1rem;
+  font-weight: 600;
+  padding-bottom: 0.5rem;
+  cursor: pointer;
+  position: relative;
+}
+
+.tab.active {
+  color: var(--color-text);
+}
+
+.tab.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 3px;
+  background-color: var(--color-primary);
+  border-radius: 10px;
+}
+
+/* --- TAB CONTENT --- */
+.tab-content {
+  padding: 2rem var(--padding-side);
+}
+
+.tab-section h3 {
+  font-size: 1.4rem;
+  color: var(--color-primary);
+  margin-bottom: 1rem;
+}
+
+.synopsis {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #ddd;
+  max-width: 900px;
+}
+
+/* --- EPISODES LIST --- */
+.episodes-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.episodes-list li {
+  padding: 0.7rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 0.95rem;
+}
+
+.episode-date {
+  color: var(--color-muted);
+}
+
+/* --- BOTÓN VOLVER --- */
+.back-floating {
+  position: fixed;
+  bottom: 30px;
+  left: 30px;
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  padding: 0.8rem 1.4rem;
+  border-radius: 40px;
+  color: var(--color-text);
+  cursor: pointer;
+  font-weight: 600;
+  transition: var(--transition);
+}
+
+.back-floating:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+@media (max-width: 768px) {
+  .detail-overlay {
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 2rem;
+  }
+
+  .detail-info {
+    max-width: 100%;
+  }
+
+  .detail-info h2 {
+    font-size: 2rem;
+  }
+
+  .tabs {
+    margin: 1rem 20px;
+    gap: 1rem;
+  }
+
+  .tab-content {
+    padding: 1rem 20px;
+  }
+}
